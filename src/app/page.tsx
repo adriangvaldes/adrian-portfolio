@@ -1,5 +1,6 @@
 "use client";
 
+import { ExperienceItemProps, UseViewOptions } from "@/types/main";
 import { Mail, Linkedin, Github, ArrowRight, Briefcase, Code, Star, Menu, X } from "lucide-react";
 // Added hooks for creating animations
 import { useState, useEffect, useRef } from "react";
@@ -7,7 +8,7 @@ import { useState, useEffect, useRef } from "react";
 // --- ANIMATION HOOK ---
 // This custom hook detects when an element is visible on the screen.
 // It's a modern and efficient way to trigger animations on scroll.
-const useInView = (options) => {
+const useInView = (options: UseViewOptions) => {
   const ref = useRef(null);
   const [isInView, setIsInView] = useState(false);
 
@@ -254,7 +255,7 @@ const AboutSection = () => {
 };
 
 // Component for individual animated experience items in the timeline
-const ExperienceItem = ({ exp, index }) => {
+const ExperienceItem = ({ exp, index }: ExperienceItemProps) => {
   const [ref, isInView] = useInView({ threshold: 0.5, triggerOnce: true });
   const isEven = index % 2 === 0;
 
